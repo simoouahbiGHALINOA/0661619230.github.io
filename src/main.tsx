@@ -4,6 +4,7 @@ import App from './App';
 import './styles.css';
 import './client-theme.css';
 import './protectedUSERS_root_path_secure/protected-users.css';
+import './profile-layout.css';
 import { sitePath } from './lib/sitePath';
 
 createRoot(document.getElementById('root')!).render(
