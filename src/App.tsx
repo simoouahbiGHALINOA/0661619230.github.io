@@ -34,6 +34,8 @@ import TimelineVideo from './components/TimelineVideo';
 import TimelinePage from './TimelinePage';
 import MusicPage from './MusicPage';
 import ProtectedUsersPage from './protectedUSERS_root_path_secure/ProtectedUsersPage';
+import RedditAutomationPage from './RedditAutomationPage';
+import InstagramAutomationPage from './InstagramAutomationPage';
 import { sitePath } from './lib/sitePath';
 
 const ThreeBackground = lazy(() => import('./components/ThreeBackground'));
@@ -108,8 +110,8 @@ function EcoLeftSidebar({ open, onClose }: { open: boolean; onClose: () => void 
             <a href={SOURCE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><ArrowUpRight size={18} /><span>ECOS-SYS source</span></a>
             <a href={PROFILE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><Github size={18} /><span>GitHub profile</span></a>
             <a href={PROTECTED_USERS_URL} className="sidebar-link"><UserPlus size={18} /><span>Protected users</span></a>
-            <a href="https://simoouahbi.github.io/instagram-automation.html" className="sidebar-link" target="_blank" rel="noreferrer"><Instagram size={18} /><span>Instagram Agent</span></a>
-            <a href="https://simoouahbi.github.io/reddit-automation.html" className="sidebar-link" target="_blank" rel="noreferrer"><MessageCircle size={18} /><span>Reddit Agent</span></a>
+            <a href={sitePath('instagram-automation.html')} className="sidebar-link"><Instagram size={18} /><span>Instagram Agent</span></a>
+            <a href={sitePath('reddit-automation.html')} className="sidebar-link"><MessageCircle size={18} /><span>Reddit Agent</span></a>
           </nav>
           <p className="sidebar-footnote">A small public starting point for the @eco ecosystem.</p>
         </div>
@@ -291,6 +293,8 @@ export default function App() {
   const isAbout = pathname.endsWith('/about.html');
   const isTimeline = pathname.endsWith('/timeline.html');
   const isMusic = pathname.endsWith('/music.html');
+  const isInstagramAutomation = pathname.endsWith('/instagram-automation.html');
+  const isRedditAutomation = pathname.endsWith('/reddit-automation.html');
   const isProtectedUsers = pathname.startsWith(PROTECTED_USERS_URL);
 
   useEffect(() => {
@@ -300,6 +304,8 @@ export default function App() {
       sitePath('about.html'),
       sitePath('timeline.html'),
       sitePath('music.html'),
+      sitePath('instagram-automation.html'),
+      sitePath('reddit-automation.html'),
       PROTECTED_USERS_URL,
     ]);
     const handleNavigation = (event: MouseEvent) => {
@@ -350,6 +356,10 @@ export default function App() {
       ? 'Music Library'
       : isProtectedUsers
       ? 'Protected Users | ECO'
+      : isInstagramAutomation
+        ? 'Instagram Agent | ECO'
+      : isRedditAutomation
+        ? 'Reddit Agent | ECO'
       : isTimeline
         ? 'Work Timeline | ECO'
         : isAbout
@@ -362,7 +372,7 @@ export default function App() {
     } catch {
       // The selected theme remains active for this page even if storage is disabled.
     }
-  }, [isAbout, isMusic, isProtectedUsers, isTimeline, theme]);
+  }, [isAbout, isMusic, isProtectedUsers, isTimeline, theme, isInstagramAutomation, isRedditAutomation]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -405,7 +415,7 @@ export default function App() {
         />
         <div className="main-container">
           <EcoLeftSidebar open={leftOpen} onClose={() => closeSidebar('left')} />
-          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
+          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isInstagramAutomation ? <InstagramAutomationPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
           <EcoRightSidebar
             open={rightOpen}
             onClose={() => closeSidebar('right')}
