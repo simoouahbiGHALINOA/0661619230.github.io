@@ -479,6 +479,11 @@ input:focus-visible {
   width: 100%;
   max-width: none;
   margin: 0 auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  background: rgba(12, 14, 21, 0.58);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
   text-align: center;
 }
 .hero-content h1,
