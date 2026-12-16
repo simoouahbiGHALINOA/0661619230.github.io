@@ -1886,11 +1886,8 @@ input:focus-visible {
     height: calc(100dvh - var(--header-total-height) - var(--footer-total-height));
     min-height: calc(100dvh - var(--header-total-height) - var(--footer-total-height));
   }
-  .hero-section {
-    padding: 0.75rem 0;
-  }
+  .hero-section,
   .page-main > .hero-section {
-    height: auto;
     padding: 0.75rem 0;
   }
   .hero-content {
