@@ -1073,6 +1073,18 @@ input:focus-visible {
     translate: min(0px, calc(100cqi - 100%)) 0;
   }
 }
+
+@media (max-width: 640px) {
+  .music-player[data-theme='walkman'] {
+    flex-wrap: wrap;
+    row-gap: 0.125rem;
+  }
+
+  .music-player[data-theme='walkman'] .now-playing {
+    flex: 1 1 12rem;
+    min-width: 10rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .now-playing-text-playing strong,
   .now-playing-text-playing small {
