@@ -187,8 +187,6 @@ function HomePage() {
       </section>
       <ContributionWeekEmbed
         site="simoouahbighalinoa"
-        repository="simoouahbiGHALINOA/0661619230.github.io"
-        branch="main"
       />
 
       <section className="content-section intro-section" id="ecosystem">
