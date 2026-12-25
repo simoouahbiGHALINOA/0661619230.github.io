@@ -321,6 +321,7 @@ export default function ContributionWeekEmbed({
             outline-offset: 2px;
           }
           .eco-contribution-status[aria-busy="true"] svg { animation: eco-contribution-spin 1s linear infinite; }
+          @keyframes eco-contribution-spin { to { transform: rotate(360deg); } }
         }
         @media (max-width: 950px) {
           .eco-header .header-nav { display: none; }
