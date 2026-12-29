@@ -1784,10 +1784,6 @@ input:focus-visible {
   .page-main > .hero-section .hero-content h1 {
     font-size: clamp(2rem, 6vw, 3.5rem);
   }
-  .page-main > .hero-section .hero-avatar {
-    width: 7rem;
-    height: 7rem;
-  }
   .page-main > .hero-section .hero-subtitle {
     max-width: 560px;
     font-size: 0.95rem;
@@ -2002,10 +1998,6 @@ input:focus-visible {
   }
   .hero-caption {
     margin-top: 0.65rem;
-  }
-  .hero-avatar {
-    width: clamp(5rem, 14vh, 7rem);
-    height: clamp(5rem, 14vh, 7rem);
   }
   .section-heading {
     margin-bottom: 0.75rem;
