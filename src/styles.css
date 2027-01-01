@@ -2146,3 +2146,10 @@ input:focus-visible {
     translate: min(0px, calc(100cqi - 100%)) 0;
   }
 }
+section#languages.content-section.language-showcase,
+.listen-card,
+.source-section,
+.timeline-video-card,
+section#ecosystem.content-section.intro-section {
+  display: none !important;
+}
